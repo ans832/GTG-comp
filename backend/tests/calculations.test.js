@@ -115,6 +115,7 @@ describe('Monthly Payroll Calculation Engine', () => {
       { date: '2026-11-12', name: 'Local Unpaid', isPaid: false },
     ];
     const attendanceRecords = [
+      { date: '2026-11-01', status: ATTENDANCE_STATUS.PRESENT_FULL },
       { date: '2026-11-03', status: ATTENDANCE_STATUS.ABSENT }, // -1 day
       { date: '2026-11-04', status: ATTENDANCE_STATUS.HALF_DAY }, // -0.5 day
       {
@@ -164,7 +165,7 @@ describe('Monthly Payroll Calculation Engine', () => {
     }));
     // Note: 2026-11-23 is Monday! Let's use non-Mondays for clean 10 present days:
     const nonMondayDates = [
-      '2026-11-03', '2026-11-04', '2026-11-05', '2026-11-06', '2026-11-07',
+      '2026-11-01', '2026-11-04', '2026-11-05', '2026-11-06', '2026-11-07',
       '2026-11-10', '2026-11-11', '2026-11-12', '2026-11-13', '2026-11-14',
     ].map((date) => ({ date, status: ATTENDANCE_STATUS.PRESENT_FULL }));
 

@@ -40,10 +40,31 @@ export default function ReportsPage() {
           { key: 'employeeCode', header: 'Code' },
           { key: 'name', header: 'Worker' },
           {
+            key: 'coveredDates',
+            header: 'Dates Covered',
+            render: (r) =>
+              r.coveredFromDate && r.coveredToDate
+                ? `${formatDateIST(r.coveredFromDate)} – ${formatDateIST(r.coveredToDate)}`
+                : 'Not Started',
+          },
+          {
             key: 'daysTillNow',
-            header: 'Days Till Now',
+            header: 'Days Covered',
             align: 'right',
             render: (r) => `${r.daysTillNow} / ${r.daysInMonth}`,
+          },
+          {
+            key: 'notMarkedDates',
+            header: 'Not Marked Dates',
+            render: (r) =>
+              r.notMarkedDates?.length ? (
+                <span className="text-xs text-[#8b1e1e]">
+                  {r.notMarkedDates.map((d) => d.slice(8, 10) + '/' + d.slice(5, 7)).join(', ')} (
+                  {r.notMarkedCount})
+                </span>
+              ) : (
+                <span className="text-xs text-[#1b5e20]">None</span>
+              ),
           },
           { key: 'presentFullDays', header: 'Present', align: 'right' },
           { key: 'halfDays', header: 'Half Day', align: 'right' },
@@ -137,7 +158,9 @@ export default function ReportsPage() {
       ? {
           employeeCode: 'TOTAL',
           name: `${rows.length} Workers`,
-          daysTillNow: `${rows[0].daysTillNow} / ${rows[0].daysInMonth}`,
+          coveredDates: '-',
+          daysTillNow: '-',
+          notMarkedDates: `${rows.reduce((s, r) => s + (r.notMarkedCount || 0), 0)} total unmarked`,
           presentFullDays: rows.reduce((s, r) => s + (r.presentFullDays || 0), 0),
           halfDays: rows.reduce((s, r) => s + (r.halfDays || 0), 0),
           weeklyOffDays: rows.reduce((s, r) => s + (r.weeklyOffDays || 0), 0),

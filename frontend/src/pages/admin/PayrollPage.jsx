@@ -6,7 +6,7 @@ import { workerApi } from '../../api/worker.api';
 import { paymentApi } from '../../api/payment.api';
 import { getErrorMessage } from '../../api/client';
 import { formatINR, paiseToRupees, rupeesToPaise } from '../../utils/format';
-import { getCurrentMonthIST, getTodayIST } from '../../utils/date';
+import { getCurrentMonthIST, getTodayIST, formatDateIST } from '../../utils/date';
 import Button from '../../components/ui/Button';
 import Input from '../../components/ui/Input';
 import Select from '../../components/ui/Select';
@@ -96,6 +96,12 @@ function GeneratePayrollModal({ open, onClose, workers, defaultMonth }) {
           <Spinner label="Calculating preview..." />
         ) : b ? (
           <div className="bg-[#f8f8f6] border border-[#d4d4d0] rounded-sm p-3 text-sm tabular-nums">
+            <div className="mb-2 pb-1.5 border-b border-[#e6e6e2] text-xs font-semibold text-[#1f3a5f]">
+              Period Covered:{' '}
+              {b.coveredFromDate && b.coveredToDate
+                ? `${formatDateIST(b.coveredFromDate)} to ${formatDateIST(b.coveredToDate)}`
+                : 'No attendance marked yet'}
+            </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3 text-xs">
               <div>Present: <strong>{b.attendanceSummary.presentFullDays}</strong></div>
               <div>Half Days: <strong>{b.attendanceSummary.halfDays}</strong></div>
@@ -366,7 +372,12 @@ export default function PayrollPage() {
       render: (p) => (
         <div>
           <div className="font-medium">{p.rateSnapshot?.workerName || p.workerId?.name}</div>
-          <div className="text-xs text-[#555555]">{p.rateSnapshot?.employeeCode}</div>
+          <div className="text-xs text-[#555555]">
+            {p.rateSnapshot?.employeeCode}
+            {p.coveredFromDate && p.coveredToDate
+              ? ` | ${formatDateIST(p.coveredFromDate)} – ${formatDateIST(p.coveredToDate)}`
+              : ''}
+          </div>
         </div>
       ),
     },

@@ -39,11 +39,31 @@ function calculatePayrollBreakdown({
   previousMonthBalancePaise = 0,
   asOfDate = toISTDateString(new Date()),
 }) {
-  const { year, month: m, daysInMonth } = getMonthBoundsIST(month);
+  const { year, month: m, daysInMonth, startDateStr, endDateStr } = getMonthBoundsIST(month);
   const allDates = getAllDatesInMonth(year, m);
 
   const attendanceMap = new Map(attendanceRecords.map((r) => [r.date, r]));
   const holidayMap = new Map(holidays.map((h) => [h.date, h]));
+
+  const sortedMarkedDates = attendanceRecords.map((r) => r.date).sort();
+  const effectiveStartDate = sortedMarkedDates.length > 0 ? sortedMarkedDates[0] : null;
+  const lastMarkedDate = sortedMarkedDates.length > 0 ? sortedMarkedDates[sortedMarkedDates.length - 1] : null;
+  const effectiveEndDate =
+    lastMarkedDate && lastMarkedDate > asOfDate ? lastMarkedDate : asOfDate;
+
+  const currentMonth = getCurrentISTMonth();
+  const coveredFromDate = effectiveStartDate || (month < currentMonth ? startDateStr : '');
+  const coveredToDate = effectiveStartDate
+    ? effectiveEndDate >= effectiveStartDate
+      ? effectiveEndDate
+      : lastMarkedDate
+    : month < currentMonth
+    ? endDateStr
+    : '';
+  const coveredDaysCount =
+    coveredFromDate && coveredToDate
+      ? allDates.filter((d) => d >= coveredFromDate && d <= coveredToDate).length
+      : 0;
 
   let presentFullDays = 0;
   let halfDays = 0;
@@ -100,9 +120,9 @@ function calculatePayrollBreakdown({
         default:
           break;
       }
-    } else if (date <= asOfDate && isMon) {
+    } else if (effectiveStartDate && date >= effectiveStartDate && date <= effectiveEndDate && isMon) {
       weeklyOffDays += 1;
-    } else if (date <= asOfDate && holiday) {
+    } else if (effectiveStartDate && date >= effectiveStartDate && date <= effectiveEndDate && holiday) {
       if (holiday.isPaid) {
         paidHolidayDays += 1;
       } else {
@@ -120,12 +140,24 @@ function calculatePayrollBreakdown({
   if (worker.salaryType === SALARY_TYPE.ATTENDANCE_BASED) {
     baseEarnedPaise = roundPaise(paidDays * dailyRatePaise);
   } else {
-    // FIXED_MONTHLY: Mondays, paid leaves, and paid holidays are NOT deducted.
+    // FIXED_MONTHLY:
+    // For current/partial covered period (or mid-month start), prorate to the covered period till now.
+    // For full completed past months, use monthlyBaseSalaryPaise minus unpaid deductions.
     const unpaidEquivalentDays = unpaidDays + unpaidHolidayDays + halfDays * 0.5;
-    baseEarnedPaise = Math.max(
-      0,
-      Number(worker.monthlyBaseSalaryPaise || 0) - roundPaise(unpaidEquivalentDays * dailyRatePaise)
-    );
+    const isFullCompletedMonth =
+      month < currentMonth &&
+      (!effectiveStartDate || effectiveStartDate === startDateStr) &&
+      coveredToDate === endDateStr;
+
+    if (isFullCompletedMonth) {
+      baseEarnedPaise = Math.max(
+        0,
+        Number(worker.monthlyBaseSalaryPaise || 0) - roundPaise(unpaidEquivalentDays * dailyRatePaise)
+      );
+    } else if (coveredDaysCount > 0) {
+      const effectivePaidDays = Math.max(0, coveredDaysCount - unpaidEquivalentDays);
+      baseEarnedPaise = roundPaise(effectivePaidDays * dailyRatePaise);
+    }
   }
 
   const grossEarningsPaise =
@@ -144,6 +176,8 @@ function calculatePayrollBreakdown({
   const netPayablePaise = Math.max(0, rawNetPayablePaise);
 
   return {
+    coveredFromDate,
+    coveredToDate,
     rateSnapshot: {
       workerName: worker.name,
       employeeCode: worker.employeeCode,
@@ -196,11 +230,16 @@ function calculateTillDateEstimate({
   const currentMonth = getCurrentISTMonth();
   const { year, month: m, daysInMonth } = getMonthBoundsIST(month);
   const cutoffDate = month === currentMonth ? todayStr : `${month}-${String(daysInMonth).padStart(2, '0')}`;
-  const daysElapsed = month === currentMonth ? Number(todayStr.slice(8, 10)) : month < currentMonth ? daysInMonth : 0;
 
   const filteredAttendance = attendanceRecords.filter((r) => r.date <= cutoffDate);
+  const sortedMarkedDates = filteredAttendance.map((r) => r.date).sort();
+  const effectiveStartDate = sortedMarkedDates.length > 0 ? sortedMarkedDates[0] : null;
+
   const filteredHolidays = holidays.filter((h) => h.date <= cutoffDate);
-  const allDates = getAllDatesInMonth(year, m).filter((d) => d <= cutoffDate);
+  const allDates = effectiveStartDate
+    ? getAllDatesInMonth(year, m).filter((d) => d >= effectiveStartDate && d <= cutoffDate)
+    : [];
+  const daysElapsed = allDates.length;
 
   const attendanceMap = new Map(filteredAttendance.map((r) => [r.date, r]));
   const holidayMap = new Map(filteredHolidays.map((h) => [h.date, h]));

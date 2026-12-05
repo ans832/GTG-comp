@@ -1,5 +1,5 @@
 import { formatINR } from '../../utils/format';
-import { formatMonthLabel } from '../../utils/date';
+import { formatDateIST, formatMonthLabel } from '../../utils/date';
 import Button from '../ui/Button';
 import Modal from '../ui/Modal';
 
@@ -31,6 +31,14 @@ export default function SalarySlipPrint({ payroll, onClose }) {
           <div>
             <span className="text-[#555555]">Salary Type: </span>
             <span>{snap.salaryType === 'FIXED_MONTHLY' ? 'Fixed Monthly' : 'Attendance-Based'}</span>
+          </div>
+          <div>
+            <span className="text-[#555555]">Period Covered: </span>
+            <strong>
+              {payroll.coveredFromDate && payroll.coveredToDate
+                ? `${formatDateIST(payroll.coveredFromDate)} to ${formatDateIST(payroll.coveredToDate)}`
+                : formatMonthLabel(payroll.month)}
+            </strong>
           </div>
           <div>
             <span className="text-[#555555]">Status: </span>

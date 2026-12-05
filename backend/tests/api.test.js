@@ -200,54 +200,54 @@ describe.skipIf(!hasRealAtlasUri)('Business Management System API Integration', 
 
   it('carries forward unpaid balance and overpayment from previous month to next month', async () => {
     // Worker2 has 25,000 INR (2,500,000 paise) fixed monthly salary.
-    // Generate Nov 2026 payroll for Worker2 -> netPayable = 2,500,000 paise
+    // Generate Sep 2026 payroll for Worker2 -> netPayable = 2,500,000 paise
+    const sepGen = await adminAgent.post('/api/payrolls/generate').send({
+      workerId: worker2Id,
+      month: '2026-09',
+      deductAdvances: false,
+    });
+    expect(sepGen.status).toBe(201);
+    const sepId = sepGen.body.data.payroll._id;
+
+    // Pay 20,000 INR (2,000,000 paise) -> 5,00,000 paise (5,000 INR) unpaid
+    const paySep = await adminAgent.post('/api/salary-payments').send({
+      payrollId: sepId,
+      date: '2026-09-30',
+      amountPaise: 2000000,
+      method: 'CASH',
+    });
+    expect(paySep.status).toBe(201);
+    expect(paySep.body.data.payroll.closingBalancePaise).toBe(500000);
+
+    // Generate Oct 2026 -> should add +5,00,000 paise from Sep
+    const octGen = await adminAgent.post('/api/payrolls/generate').send({
+      workerId: worker2Id,
+      month: '2026-10',
+      deductAdvances: false,
+    });
+    expect(octGen.status).toBe(201);
+    expect(octGen.body.data.payroll.previousMonthBalancePaise).toBe(500000);
+    expect(octGen.body.data.payroll.netPayablePaise).toBe(3000000); // 25,000 + 5,000 = 30,000 INR
+
+    // Overpay Oct 2026 by 2,000 INR (pay 32,000 INR = 3,200,000 paise)
+    const payOct = await adminAgent.post('/api/salary-payments').send({
+      payrollId: octGen.body.data.payroll._id,
+      date: '2026-10-31',
+      amountPaise: 3200000,
+      method: 'UPI',
+      allowOverpayment: true,
+    });
+    expect(payOct.status).toBe(201);
+    expect(payOct.body.data.payroll.closingBalancePaise).toBe(-200000);
+
+    // Generate Nov 2026 -> should subtract 2,00,000 paise (-2,000 INR) from Nov salary
     const novGen = await adminAgent.post('/api/payrolls/generate').send({
       workerId: worker2Id,
       month: '2026-11',
       deductAdvances: false,
     });
     expect(novGen.status).toBe(201);
-    const novId = novGen.body.data.payroll._id;
-
-    // Pay 20,000 INR (2,000,000 paise) -> 5,00,000 paise (5,000 INR) unpaid
-    const payNov = await adminAgent.post('/api/salary-payments').send({
-      payrollId: novId,
-      date: '2026-11-30',
-      amountPaise: 2000000,
-      method: 'CASH',
-    });
-    expect(payNov.status).toBe(201);
-    expect(payNov.body.data.payroll.closingBalancePaise).toBe(500000);
-
-    // Generate Dec 2026 -> should add +5,00,000 paise from Nov
-    const decGen = await adminAgent.post('/api/payrolls/generate').send({
-      workerId: worker2Id,
-      month: '2026-12',
-      deductAdvances: false,
-    });
-    expect(decGen.status).toBe(201);
-    expect(decGen.body.data.payroll.previousMonthBalancePaise).toBe(500000);
-    expect(decGen.body.data.payroll.netPayablePaise).toBe(3000000); // 25,000 + 5,000 = 30,000 INR
-
-    // Overpay Dec 2026 by 2,000 INR (pay 32,000 INR = 3,200,000 paise)
-    const payDec = await adminAgent.post('/api/salary-payments').send({
-      payrollId: decGen.body.data.payroll._id,
-      date: '2026-12-31',
-      amountPaise: 3200000,
-      method: 'UPI',
-      allowOverpayment: true,
-    });
-    expect(payDec.status).toBe(201);
-    expect(payDec.body.data.payroll.closingBalancePaise).toBe(-200000);
-
-    // Generate Jan 2027 -> should subtract 2,00,000 paise (-2,000 INR) from Jan salary
-    const janGen = await adminAgent.post('/api/payrolls/generate').send({
-      workerId: worker2Id,
-      month: '2027-01',
-      deductAdvances: false,
-    });
-    expect(janGen.status).toBe(201);
-    expect(janGen.body.data.payroll.previousMonthBalancePaise).toBe(-200000);
-    expect(janGen.body.data.payroll.netPayablePaise).toBe(2300000); // 25,000 - 2,000 = 23,000 INR
+    expect(novGen.body.data.payroll.previousMonthBalancePaise).toBe(-200000);
+    expect(novGen.body.data.payroll.netPayablePaise).toBe(2300000); // 25,000 - 2,000 = 23,000 INR
   });
 });

@@ -13,6 +13,14 @@ const payrollSchema = new mongoose.Schema(
       required: true,
       match: /^\d{4}-\d{2}$/,
     },
+    coveredFromDate: {
+      type: String,
+      default: '',
+    },
+    coveredToDate: {
+      type: String,
+      default: '',
+    },
     status: {
       type: String,
       enum: Object.values(PAYROLL_STATUS),

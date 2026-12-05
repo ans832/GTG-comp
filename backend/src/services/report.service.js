@@ -9,7 +9,13 @@ const GoodsSupply = require('../models/GoodsSupply');
 const { calculatePayrollBreakdown } = require('./payroll.service');
 const { paiseToRupees } = require('../utils/money');
 const { toCsv } = require('../utils/csv');
-const { getCurrentISTMonth, getMonthBoundsIST, toISTDateString } = require('../utils/timezone');
+const {
+  getCurrentISTMonth,
+  getMonthBoundsIST,
+  getAllDatesInMonth,
+  isMondayIST,
+  toISTDateString,
+} = require('../utils/timezone');
 
 async function getAttendanceReport(month = getCurrentISTMonth()) {
   const [workers, attendanceDocs, holidays] = await Promise.all([
@@ -20,9 +26,10 @@ async function getAttendanceReport(month = getCurrentISTMonth()) {
 
   const todayStr = toISTDateString(new Date());
   const currentMonth = getCurrentISTMonth();
-  const { daysInMonth } = getMonthBoundsIST(month);
-  const daysTillNow =
-    month === currentMonth ? Number(todayStr.slice(8, 10)) : month < currentMonth ? daysInMonth : 0;
+  const { year, month: m, daysInMonth, endDateStr } = getMonthBoundsIST(month);
+  const asOfDate =
+    month === currentMonth ? todayStr : month < currentMonth ? endDateStr : '';
+  const holidayMap = new Map(holidays.map((h) => [h.date, h]));
 
   const byWorker = new Map();
   for (const a of attendanceDocs) {
@@ -32,32 +39,145 @@ async function getAttendanceReport(month = getCurrentISTMonth()) {
   }
 
   return workers.map((w) => {
-    const workerRecords = byWorker.get(String(w._id)) || [];
-    const calc = calculatePayrollBreakdown({
-      worker: w,
-      month,
-      attendanceRecords: workerRecords,
-      holidays,
-    });
-    const s = calc.attendanceSummary;
+    const workerRecords = (byWorker.get(String(w._id)) || []).sort((a, b) =>
+      a.date.localeCompare(b.date)
+    );
+    const recordMap = new Map(workerRecords.map((r) => [r.date, r]));
+
+    const coveredFromDate = workerRecords.length > 0 ? workerRecords[0].date : '';
+    const lastMarkedDate =
+      workerRecords.length > 0 ? workerRecords[workerRecords.length - 1].date : '';
+    const coveredToDate = !coveredFromDate
+      ? ''
+      : asOfDate && asOfDate > lastMarkedDate
+      ? asOfDate
+      : lastMarkedDate;
+
+    const effectiveCheckEnd = coveredToDate || asOfDate;
+    const allDatesUpToEnd = effectiveCheckEnd
+      ? getAllDatesInMonth(year, m).filter((d) => d <= effectiveCheckEnd)
+      : [];
+
+    // Filter dates to coveredFromDate..coveredToDate so pre-start holidays/Mondays are not auto-counted
+    const scopedDates = coveredFromDate
+      ? allDatesUpToEnd.filter((d) => d >= coveredFromDate && d <= coveredToDate)
+      : [];
+
+    const notMarkedDates = [];
+    for (const d of allDatesUpToEnd) {
+      if (recordMap.has(d)) continue;
+      if (!coveredFromDate || d < coveredFromDate) {
+        notMarkedDates.push(d);
+      } else if (!isMondayIST(d) && !holidayMap.has(d)) {
+        notMarkedDates.push(d);
+      }
+    }
+
+    // Calculate summary using only dates from coveredFromDate..coveredToDate
+    const scopedHolidays = coveredFromDate
+      ? holidays.filter((h) => h.date >= coveredFromDate && h.date <= coveredToDate)
+      : [];
+
+    let presentFullDays = 0;
+    let halfDays = 0;
+    let unpaidDays = 0;
+    let paidLeaveDays = 0;
+    let weeklyOffDays = 0;
+    let paidHolidayDays = 0;
+    let unpaidHolidayDays = 0;
+    let overtimeHours = 0;
+    let mondayHours = 0;
+    let holidayHours = 0;
+    let totalExtraPayPaise = 0;
+
+    for (const d of scopedDates) {
+      const r = recordMap.get(d);
+      const h = holidayMap.get(d);
+      const isMon = isMondayIST(d);
+      if (r) {
+        overtimeHours += Number(r.overtimeHours || 0);
+        mondayHours += Number(r.mondayWorkedHours || 0);
+        holidayHours += Number(r.holidayWorkedHours || 0);
+        totalExtraPayPaise +=
+          Number(r.overtimePayPaise || 0) +
+          Number(r.mondayPayPaise || 0) +
+          Number(r.holidayPayPaise || 0);
+
+        if (r.status === 'PRESENT_FULL') presentFullDays += 1;
+        else if (r.status === 'HALF_DAY') halfDays += 1;
+        else if (r.status === 'PAID_LEAVE') paidLeaveDays += 1;
+        else if (r.status === 'WEEKLY_OFF') weeklyOffDays += 1;
+        else if (r.status === 'HOLIDAY') {
+          if (r.isPaidHoliday || h?.isPaid) paidHolidayDays += 1;
+          else unpaidHolidayDays += 1;
+        } else if (r.status === 'ABSENT' || r.status === 'UNPAID_LEAVE') {
+          unpaidDays += 1;
+        }
+      } else if (isMon) {
+        weeklyOffDays += 1;
+      } else if (h) {
+        if (h.isPaid) paidHolidayDays += 1;
+        else unpaidHolidayDays += 1;
+      }
+    }
+
+    // Also include any marked records outside scopedDates (if future-dated)
+    for (const r of workerRecords) {
+      if (scopedDates.includes(r.date)) continue;
+      overtimeHours += Number(r.overtimeHours || 0);
+      mondayHours += Number(r.mondayWorkedHours || 0);
+      holidayHours += Number(r.holidayWorkedHours || 0);
+      totalExtraPayPaise +=
+        Number(r.overtimePayPaise || 0) +
+        Number(r.mondayPayPaise || 0) +
+        Number(r.holidayPayPaise || 0);
+      if (r.status === 'PRESENT_FULL') presentFullDays += 1;
+      else if (r.status === 'HALF_DAY') halfDays += 1;
+      else if (r.status === 'PAID_LEAVE') paidLeaveDays += 1;
+      else if (r.status === 'WEEKLY_OFF') weeklyOffDays += 1;
+      else if (r.status === 'HOLIDAY') {
+        if (r.isPaidHoliday) paidHolidayDays += 1;
+        else unpaidHolidayDays += 1;
+      } else if (r.status === 'ABSENT' || r.status === 'UNPAID_LEAVE') {
+        unpaidDays += 1;
+      }
+    }
+
+    const paidDays = Number(
+      (presentFullDays + paidLeaveDays + weeklyOffDays + paidHolidayDays + halfDays * 0.5).toFixed(2)
+    );
     const mondayWorkedDays = workerRecords.filter((r) => Number(r.mondayWorkedHours || 0) > 0).length;
-    const totalExtraHours = Number((s.overtimeHours + s.mondayHours + s.holidayHours).toFixed(2));
-    const totalExtraPayPaise =
-      calc.overtimeEarningsPaise + calc.mondayEarningsPaise + calc.holidayEarningsPaise;
+    const totalExtraHours = Number((overtimeHours + mondayHours + holidayHours).toFixed(2));
+    const daysCovered = scopedDates.length;
 
     return {
       workerId: w._id,
       employeeCode: w.employeeCode,
       name: w.name,
       month,
-      daysTillNow,
+      coveredFromDate,
+      coveredToDate,
+      daysTillNow: daysCovered,
       daysInMonth,
-      ...s,
-      unpaidTotalDays: s.unpaidDays + s.unpaidHolidayDays,
+      notMarkedCount: notMarkedDates.length,
+      notMarkedDates,
+      presentFullDays,
+      halfDays,
+      paidLeaveDays,
+      weeklyOffDays,
+      paidHolidayDays,
+      unpaidHolidayDays,
+      unpaidDays,
+      unpaidTotalDays: unpaidDays + unpaidHolidayDays,
+      paidDays,
+      overtimeHours: Number(overtimeHours.toFixed(2)),
+      mondayHours: Number(mondayHours.toFixed(2)),
+      holidayHours: Number(holidayHours.toFixed(2)),
       mondayWorkedDays,
       workedOnMonday: mondayWorkedDays > 0,
       totalExtraHours,
       totalExtraPayPaise,
+      _scopedHolidaysCount: scopedHolidays.length,
     };
   });
 }
@@ -205,7 +325,17 @@ const REPORT_CSV_HEADERS = {
     { label: 'Employee Code', key: 'employeeCode' },
     { label: 'Worker Name', key: 'name' },
     { label: 'Month', key: 'month' },
-    { label: 'Days Till Now', value: (r) => `${r.daysTillNow}/${r.daysInMonth}` },
+    {
+      label: 'Covered Dates',
+      value: (r) =>
+        r.coveredFromDate && r.coveredToDate ? `${r.coveredFromDate} to ${r.coveredToDate}` : 'Not Started',
+    },
+    { label: 'Days Covered', value: (r) => `${r.daysTillNow}/${r.daysInMonth}` },
+    { label: 'Not Marked Count', key: 'notMarkedCount' },
+    {
+      label: 'Not Marked Dates',
+      value: (r) => (r.notMarkedDates?.length ? r.notMarkedDates.join(', ') : 'None'),
+    },
     { label: 'Present Days', key: 'presentFullDays' },
     { label: 'Half Days', key: 'halfDays' },
     { label: 'Monday Leave (Weekly Off)', key: 'weeklyOffDays' },
