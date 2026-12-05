@@ -42,6 +42,21 @@ app.use(cookieParser());
 app.use(sanitizeRequest);
 
 // API Routes
+// Root route
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'GTG Business Management API is running',
+  });
+});
+
+// Health check
+app.get('/health', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'Server is healthy',
+  });
+});
 app.use('/api', apiRoutes);
 
 // 404 & centralized error handling
