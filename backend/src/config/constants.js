@@ -1,0 +1,44 @@
+const ROLES = Object.freeze({
+  ADMIN: 'admin',
+  WORKER: 'worker',
+});
+
+const ATTENDANCE_STATUS = Object.freeze({
+  PRESENT_FULL: 'PRESENT_FULL',
+  HALF_DAY: 'HALF_DAY',
+  ABSENT: 'ABSENT',
+  PAID_LEAVE: 'PAID_LEAVE',
+  UNPAID_LEAVE: 'UNPAID_LEAVE',
+  WEEKLY_OFF: 'WEEKLY_OFF',
+  HOLIDAY: 'HOLIDAY',
+});
+
+const SALARY_TYPE = Object.freeze({
+  FIXED_MONTHLY: 'FIXED_MONTHLY',
+  ATTENDANCE_BASED: 'ATTENDANCE_BASED',
+});
+
+const PAYMENT_MODE = Object.freeze({
+  CASH: 'CASH',
+  BANK_TRANSFER: 'BANK_TRANSFER',
+  UPI: 'UPI',
+  CHEQUE: 'CHEQUE',
+  OTHER: 'OTHER',
+});
+
+const PAYROLL_STATUS = Object.freeze({
+  DRAFT: 'DRAFT',
+  APPROVED: 'APPROVED',
+  LOCKED: 'LOCKED',
+});
+
+const TIMEZONE = 'Asia/Kolkata';
+
+module.exports = {
+  ROLES,
+  ATTENDANCE_STATUS,
+  SALARY_TYPE,
+  PAYMENT_MODE,
+  PAYROLL_STATUS,
+  TIMEZONE,
+};
