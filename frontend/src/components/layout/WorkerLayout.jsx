@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
 import { getErrorMessage } from '../../api/client';
 import Button from '../ui/Button';
+import BrandLogo from '../ui/BrandLogo';
 
 const WORKER_NAV = [
   { to: '/worker', label: 'Overview', end: true },
@@ -27,14 +28,15 @@ export default function WorkerLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8f8f6] text-[#1a1a1a] flex flex-col">
-      <header className="no-print bg-white border-b border-[#d4d4d0] sticky top-0 z-30">
+    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col">
+      <header className="no-print bg-white border-b border-[#E2E8F0] sticky top-0 z-30">
         <div className="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
-          <div>
-            <p className="text-base font-bold text-[#1f3a5f] leading-tight">Worker Portal</p>
-            <p className="text-xs text-[#555555]">
-              {user?.name} {user?.employeeCode ? `(${user.employeeCode})` : ''}
-            </p>
+          <div className="flex items-center gap-3">
+            <BrandLogo />
+            <div className="hidden sm:flex items-center gap-1.5 text-xs text-[#64748B] border-l border-[#E2E8F0] pl-3">
+              <span className="font-medium text-[#0F172A]">{user?.name}</span>
+              {user?.employeeCode && <span className="tabular-nums">({user.employeeCode})</span>}
+            </div>
           </div>
           <Button
             variant="secondary"
@@ -47,7 +49,7 @@ export default function WorkerLayout() {
           </Button>
         </div>
 
-        <nav className="border-t border-[#e6e6e2] bg-[#fafaf8]">
+        <nav className="border-t border-[#F1F5F9] bg-white">
           <div className="max-w-3xl mx-auto px-2 grid grid-cols-4">
             {WORKER_NAV.map((item) => (
               <NavLink
@@ -55,10 +57,10 @@ export default function WorkerLayout() {
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `py-2 text-center text-xs sm:text-sm border-b-2 transition-colors ${
+                  `py-2.5 text-center text-xs sm:text-sm border-b-2 transition-colors ${
                     isActive
-                      ? 'border-[#1f3a5f] text-[#1f3a5f] font-semibold bg-white'
-                      : 'border-transparent text-[#555555] hover:text-[#1a1a1a]'
+                      ? 'border-[#1E3A8A] text-[#0F172A] font-semibold'
+                      : 'border-transparent text-[#64748B] font-medium hover:text-[#0F172A]'
                   }`
                 }
               >
@@ -69,7 +71,7 @@ export default function WorkerLayout() {
         </nav>
       </header>
 
-      <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-4">
+      <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-5">
         <Outlet />
       </main>
     </div>

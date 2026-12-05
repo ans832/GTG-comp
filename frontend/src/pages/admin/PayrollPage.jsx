@@ -496,15 +496,15 @@ export default function PayrollPage() {
   ];
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-[#E2E8F0] rounded-xl px-6 py-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
         <div>
-          <h1 className="text-xl font-bold text-[#1a1a1a]">Payroll</h1>
-          <p className="text-sm text-[#555555]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Payroll</h1>
+          <p className="text-sm sm:text-[15px] text-[#64748B] mt-1">
             Generate monthly salary statements, approve, lock, and print salary slips
           </p>
         </div>
-        <Button onClick={() => setGenOpen(true)} disabled={!workers.length}>
+        <Button size="lg" onClick={() => setGenOpen(true)} disabled={!workers.length}>
           Generate / Preview Payroll
         </Button>
       </div>

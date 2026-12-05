@@ -1,7 +1,7 @@
 export default function Spinner({ label = 'Loading...' }) {
   return (
-    <div className="flex items-center justify-center py-10 text-sm text-[#555555] gap-2">
-      <span className="inline-block w-4 h-4 border-2 border-[#c8c8c2] border-t-[#1f3a5f] rounded-full animate-spin" />
+    <div className="flex items-center justify-center py-12 text-sm text-[#64748B] gap-2.5">
+      <span className="inline-block w-4 h-4 border-2 border-[#E2E8F0] border-t-[#1E3A8A] rounded-full animate-spin" />
       <span>{label}</span>
     </div>
   );

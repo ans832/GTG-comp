@@ -390,44 +390,56 @@ export default function WorkersPage() {
   });
 
   const columns = [
-    { key: 'employeeCode', header: 'Code' },
+    {
+      key: 'employeeCode',
+      header: 'Code',
+      render: (w) => <span className="font-mono text-xs font-medium text-[#475569] tabular-nums">{w.employeeCode}</span>,
+    },
     {
       key: 'name',
       header: 'Name',
       render: (w) => (
-        <Link to={`/admin/workers/${w._id}`} className="text-[#1f3a5f] font-medium hover:underline">
+        <Link to={`/admin/workers/${w._id}`} className="text-[#1E3A8A] font-semibold hover:underline">
           {w.name}
         </Link>
       ),
     },
-    { key: 'phone', header: 'Phone' },
+    {
+      key: 'phone',
+      header: 'Phone',
+      render: (w) => <span className="tabular-nums text-[#475569]">{w.phone}</span>,
+    },
     {
       key: 'joiningDate',
       header: 'Joined',
-      render: (w) => formatDateIST(w.joiningDate),
+      render: (w) => <span className="tabular-nums text-[#475569]">{formatDateIST(w.joiningDate)}</span>,
     },
     {
       key: 'salaryType',
       header: 'Salary Type',
-      render: (w) => (w.salaryType === 'FIXED_MONTHLY' ? 'Fixed Monthly' : 'Attendance-Based'),
+      render: (w) => (
+        <span className="text-[#334155]">
+          {w.salaryType === 'FIXED_MONTHLY' ? 'Fixed Monthly' : 'Attendance-Based'}
+        </span>
+      ),
     },
     {
       key: 'monthlyBaseSalaryPaise',
       header: 'Base Salary',
       align: 'right',
-      render: (w) => formatINR(w.monthlyBaseSalaryPaise),
+      render: (w) => <span className="font-semibold text-[#0F172A]">{formatINR(w.monthlyBaseSalaryPaise)}</span>,
     },
     {
       key: 'overtimeHourlyRatePaise',
       header: 'OT / hr',
       align: 'right',
-      render: (w) => formatINR(w.overtimeHourlyRatePaise),
+      render: (w) => <span className="text-[#475569]">{formatINR(w.overtimeHourlyRatePaise)}</span>,
     },
     {
       key: 'mondayHourlyRatePaise',
       header: 'Monday / hr',
       align: 'right',
-      render: (w) => formatINR(w.mondayHourlyRatePaise),
+      render: (w) => <span className="text-[#475569]">{formatINR(w.mondayHourlyRatePaise)}</span>,
     },
     {
       key: 'isActive',
@@ -442,7 +454,7 @@ export default function WorkersPage() {
       key: 'actions',
       header: 'Actions',
       render: (w) => (
-        <div className="flex items-center gap-1.5 whitespace-nowrap">
+        <div className="flex items-center gap-2 whitespace-nowrap">
           <Button
             size="sm"
             variant="secondary"
@@ -470,13 +482,16 @@ export default function WorkersPage() {
   ];
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-[#E2E8F0] rounded-xl px-6 py-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
         <div>
-          <h1 className="text-xl font-bold text-[#1a1a1a]">Workers</h1>
-          <p className="text-sm text-[#555555]">Manage worker profiles, salary rates, and login credentials</p>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Workers</h1>
+          <p className="text-sm sm:text-[15px] text-[#64748B] mt-1">
+            Manage worker profiles, salary rates, and login credentials
+          </p>
         </div>
         <Button
+          size="lg"
           onClick={() => {
             setEditingWorker(null);
             setFormOpen(true);
@@ -487,21 +502,21 @@ export default function WorkersPage() {
         </Button>
       </div>
 
-      <div className="bg-white border border-[#d4d4d0] rounded-sm p-3 flex flex-wrap items-end gap-3">
-        <div className="flex-1 min-w-[220px]">
-          <label className="text-xs font-medium text-[#555555] block mb-1">Search</label>
+      <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 flex flex-wrap items-end gap-4">
+        <div className="flex-1 min-w-[240px]">
+          <label className="text-xs font-medium text-[#334155] block mb-1.5">Search</label>
           <div className="relative">
-            <Search className="w-4 h-4 text-[#777777] absolute left-2.5 top-2" />
+            <Search className="w-4 h-4 text-[#94A3B8] absolute left-3 top-2.5" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by name, code, phone, or username"
-              className="w-full bg-white border border-[#c8c8c2] rounded-sm pl-8 pr-3 py-1.5 text-sm focus:outline-none focus:border-[#1f3a5f]"
+              className="w-full bg-white border border-[#CBD5E1] rounded-md pl-9 pr-3 py-2 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/15 focus:border-[#1E3A8A]"
             />
           </div>
         </div>
-        <div className="w-44">
+        <div className="w-48">
           <Select
             label="Status"
             value={status}

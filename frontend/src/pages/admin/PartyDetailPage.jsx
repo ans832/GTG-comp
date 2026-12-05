@@ -279,22 +279,28 @@ export default function PartyDetailPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="bg-white border border-[#d4d4d0] rounded-sm p-3">
-          <p className="text-xs text-[#555555]">Opening Balance</p>
-          <p className="text-lg font-bold tabular-nums">{formatINR(party.openingBalancePaise)}</p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+          <p className="text-xs font-medium uppercase tracking-wider text-[#64748B]">Opening Balance</p>
+          <p className="text-2xl font-bold text-[#0F172A] tabular-nums mt-1">
+            {formatINR(party.openingBalancePaise)}
+          </p>
         </div>
-        <div className="bg-white border border-[#d4d4d0] rounded-sm p-3">
-          <p className="text-xs text-[#555555]">Total Goods Supplied</p>
-          <p className="text-lg font-bold tabular-nums">{formatINR(party.totalSuppliedPaise)}</p>
+        <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+          <p className="text-xs font-medium uppercase tracking-wider text-[#64748B]">Total Goods Supplied</p>
+          <p className="text-2xl font-bold text-[#0F172A] tabular-nums mt-1">
+            {formatINR(party.totalSuppliedPaise)}
+          </p>
         </div>
-        <div className="bg-white border border-[#d4d4d0] rounded-sm p-3">
-          <p className="text-xs text-[#555555]">Total Payments Received</p>
-          <p className="text-lg font-bold text-[#1b5e20] tabular-nums">{formatINR(party.totalPaidPaise)}</p>
+        <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+          <p className="text-xs font-medium uppercase tracking-wider text-[#64748B]">Total Payments Received</p>
+          <p className="text-2xl font-bold text-[#047857] tabular-nums mt-1">
+            {formatINR(party.totalPaidPaise)}
+          </p>
         </div>
-        <div className="bg-white border border-[#d4d4d0] rounded-sm p-3">
-          <p className="text-xs text-[#555555]">Outstanding Balance</p>
-          <p className="text-lg font-bold text-[#8b1e1e] tabular-nums">
+        <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+          <p className="text-xs font-medium uppercase tracking-wider text-[#64748B]">Outstanding Balance</p>
+          <p className="text-2xl font-bold text-[#B91C1C] tabular-nums mt-1">
             {formatINR(party.outstandingBalancePaise)}
           </p>
         </div>

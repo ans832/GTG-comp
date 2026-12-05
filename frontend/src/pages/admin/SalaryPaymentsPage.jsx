@@ -152,16 +152,16 @@ export default function SalaryPaymentsPage() {
   ];
 
   return (
-    <div className="flex flex-col gap-4">
-      <div>
-        <h1 className="text-xl font-bold text-[#1a1a1a]">Salary Payments</h1>
-        <p className="text-sm text-[#555555]">
+    <div className="flex flex-col gap-6">
+      <div className="bg-white border border-[#E2E8F0] rounded-xl px-6 py-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Salary Payments</h1>
+        <p className="text-sm sm:text-[15px] text-[#64748B] mt-1">
           Immutable salary payment ledger. Record payments from the Payroll page or add audited corrections here.
         </p>
       </div>
 
-      <div className="bg-white border border-[#d4d4d0] rounded-sm p-3 flex items-end gap-3">
-        <div className="w-44">
+      <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 flex items-end gap-4">
+        <div className="w-48">
           <Input label="Month" type="month" value={month} onChange={(e) => setMonth(e.target.value)} />
         </div>
       </div>

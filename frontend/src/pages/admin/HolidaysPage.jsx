@@ -161,15 +161,16 @@ export default function HolidaysPage() {
   ];
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-[#E2E8F0] rounded-xl px-6 py-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
         <div>
-          <h1 className="text-xl font-bold text-[#1a1a1a]">Holidays</h1>
-          <p className="text-sm text-[#555555]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Holidays</h1>
+          <p className="text-sm sm:text-[15px] text-[#64748B] mt-1">
             Declare paid or unpaid holidays. Every Monday is automatically a paid weekly off.
           </p>
         </div>
         <Button
+          size="lg"
           onClick={() => {
             setEditingHoliday(null);
             setModalOpen(true);
@@ -180,8 +181,8 @@ export default function HolidaysPage() {
         </Button>
       </div>
 
-      <div className="bg-white border border-[#d4d4d0] rounded-sm p-3 flex items-end gap-3">
-        <div className="w-36">
+      <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 flex items-end gap-4">
+        <div className="w-40">
           <Input
             label="Year"
             type="number"

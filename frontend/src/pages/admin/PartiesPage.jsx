@@ -200,15 +200,18 @@ export default function PartiesPage() {
   const summary = data?.summary;
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-[#E2E8F0] rounded-xl px-6 py-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
         <div>
-          <h1 className="text-xl font-bold text-[#1a1a1a]">Business Parties & Goods Accounts</h1>
-          <p className="text-sm text-[#555555]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+            Business Parties &amp; Goods Accounts
+          </h1>
+          <p className="text-sm sm:text-[15px] text-[#64748B] mt-1">
             Manage party profiles, goods supplied, received payments, and outstanding receivables
           </p>
         </div>
         <Button
+          size="lg"
           onClick={() => {
             setEditingParty(null);
             setModalOpen(true);
@@ -220,43 +223,49 @@ export default function PartiesPage() {
       </div>
 
       {summary && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="bg-white border border-[#d4d4d0] rounded-sm p-3">
-            <p className="text-xs text-[#555555]">Opening Balances</p>
-            <p className="text-lg font-bold tabular-nums">{formatINR(summary.totalOpeningPaise)}</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+            <p className="text-xs font-medium uppercase tracking-wider text-[#64748B]">Opening Balances</p>
+            <p className="text-2xl font-bold text-[#0F172A] tabular-nums mt-1">
+              {formatINR(summary.totalOpeningPaise)}
+            </p>
           </div>
-          <div className="bg-white border border-[#d4d4d0] rounded-sm p-3">
-            <p className="text-xs text-[#555555]">Total Goods Supplied</p>
-            <p className="text-lg font-bold tabular-nums">{formatINR(summary.totalSuppliedPaise)}</p>
+          <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+            <p className="text-xs font-medium uppercase tracking-wider text-[#64748B]">Total Goods Supplied</p>
+            <p className="text-2xl font-bold text-[#0F172A] tabular-nums mt-1">
+              {formatINR(summary.totalSuppliedPaise)}
+            </p>
           </div>
-          <div className="bg-white border border-[#d4d4d0] rounded-sm p-3">
-            <p className="text-xs text-[#555555]">Total Payments Received</p>
-            <p className="text-lg font-bold text-[#1b5e20] tabular-nums">{formatINR(summary.totalPaidPaise)}</p>
+          <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+            <p className="text-xs font-medium uppercase tracking-wider text-[#64748B]">Total Payments Received</p>
+            <p className="text-2xl font-bold text-[#047857] tabular-nums mt-1">
+              {formatINR(summary.totalPaidPaise)}
+            </p>
           </div>
-          <div className="bg-white border border-[#d4d4d0] rounded-sm p-3">
-            <p className="text-xs text-[#555555]">Total Receivables</p>
-            <p className="text-lg font-bold text-[#8b1e1e] tabular-nums">
+          <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+            <p className="text-xs font-medium uppercase tracking-wider text-[#64748B]">Total Receivables</p>
+            <p className="text-2xl font-bold text-[#B91C1C] tabular-nums mt-1">
               {formatINR(summary.totalOutstandingPaise)}
             </p>
           </div>
         </div>
       )}
 
-      <div className="bg-white border border-[#d4d4d0] rounded-sm p-3 flex flex-wrap items-end gap-3">
-        <div className="flex-1 min-w-[220px]">
-          <label className="text-xs font-medium text-[#555555] block mb-1">Search</label>
+      <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 flex flex-wrap items-end gap-4">
+        <div className="flex-1 min-w-[240px]">
+          <label className="text-xs font-medium text-[#334155] block mb-1.5">Search</label>
           <div className="relative">
-            <Search className="w-4 h-4 text-[#777777] absolute left-2.5 top-2" />
+            <Search className="w-4 h-4 text-[#94A3B8] absolute left-3 top-2.5" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by party name, contact person, or phone"
-              className="w-full bg-white border border-[#c8c8c2] rounded-sm pl-8 pr-3 py-1.5 text-sm focus:outline-none focus:border-[#1f3a5f]"
+              className="w-full bg-white border border-[#CBD5E1] rounded-md pl-9 pr-3 py-2 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/15 focus:border-[#1E3A8A]"
             />
           </div>
         </div>
-        <div className="w-44">
+        <div className="w-48">
           <Select
             label="Status"
             value={status}

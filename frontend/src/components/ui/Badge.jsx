@@ -1,15 +1,15 @@
 const TONES = {
-  neutral: 'bg-[#f0f0ec] text-[#333330] border-[#d4d4d0]',
-  success: 'bg-[#eaf4ec] text-[#1b5e20] border-[#b7d9bd]',
-  warning: 'bg-[#fdf6e7] text-[#7a4f01] border-[#e6cf9b]',
-  danger: 'bg-[#fbeaea] text-[#8b1e1e] border-[#e4b4b4]',
-  info: 'bg-[#eaf0f6] text-[#1f3a5f] border-[#b8cbe0]',
+  neutral: 'bg-[#F1F5F9] text-[#475569] border-[#E2E8F0]',
+  success: 'bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]',
+  warning: 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]',
+  danger: 'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]',
+  info: 'bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]',
 };
 
 export default function Badge({ children, tone = 'neutral', className = '' }) {
   return (
     <span
-      className={`inline-block px-2 py-0.5 text-xs font-medium border rounded-sm whitespace-nowrap ${
+      className={`inline-flex items-center px-2 py-0.5 text-xs font-medium border rounded-full whitespace-nowrap ${
         TONES[tone] || TONES.neutral
       } ${className}`}
     >

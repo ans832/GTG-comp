@@ -36,33 +36,33 @@ export default function WorkerDashboardPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
-        <div className="bg-white border border-[#d4d4d0] rounded-sm p-3">
-          <p className="text-xs text-[#555555]">Estimated Salary</p>
-          <p className="text-lg font-bold tabular-nums mt-0.5">
+      <div className="grid grid-cols-2 gap-3.5">
+        <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+          <p className="text-xs font-medium uppercase tracking-wider text-[#64748B]">Estimated Salary</p>
+          <p className="text-xl font-bold text-[#0F172A] tabular-nums mt-1">
             {formatINR(salary.estimatedNetPaise)}
           </p>
-          <p className="text-xs text-[#555555] mt-0.5">{salary.payrollStatus}</p>
+          <p className="text-xs text-[#64748B] mt-1">{salary.payrollStatus}</p>
         </div>
-        <div className="bg-white border border-[#d4d4d0] rounded-sm p-3">
-          <p className="text-xs text-[#555555]">Remaining Salary</p>
-          <p className="text-lg font-bold text-[#8b1e1e] tabular-nums mt-0.5">
+        <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+          <p className="text-xs font-medium uppercase tracking-wider text-[#64748B]">Remaining Salary</p>
+          <p className="text-xl font-bold text-[#B91C1C] tabular-nums mt-1">
             {formatINR(salary.remainingSalaryPaise)}
           </p>
-          <p className="text-xs text-[#555555] mt-0.5">
+          <p className="text-xs text-[#64748B] mt-1">
             Paid: {formatINR(salary.paidThisMonthPaise)}
           </p>
         </div>
-        <div className="bg-white border border-[#d4d4d0] rounded-sm p-3">
-          <p className="text-xs text-[#555555]">Outstanding Advances</p>
-          <p className="text-lg font-bold tabular-nums mt-0.5">
+        <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+          <p className="text-xs font-medium uppercase tracking-wider text-[#64748B]">Outstanding Advances</p>
+          <p className="text-xl font-bold text-[#B45309] tabular-nums mt-1">
             {formatINR(salary.outstandingAdvancesPaise)}
           </p>
         </div>
-        <div className="bg-white border border-[#d4d4d0] rounded-sm p-3">
-          <p className="text-xs text-[#555555]">Overtime Hours</p>
-          <p className="text-lg font-bold tabular-nums mt-0.5">{summary.overtimeHours} hrs</p>
-          <p className="text-xs text-[#555555] mt-0.5">Monday: {summary.mondayHours} hrs</p>
+        <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+          <p className="text-xs font-medium uppercase tracking-wider text-[#64748B]">Overtime Hours</p>
+          <p className="text-xl font-bold text-[#0F172A] tabular-nums mt-1">{summary.overtimeHours} hrs</p>
+          <p className="text-xs text-[#64748B] mt-1">Monday: {summary.mondayHours} hrs</p>
         </div>
       </div>
 

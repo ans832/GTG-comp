@@ -181,40 +181,46 @@ export default function AdvancesPage() {
   ];
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-[#E2E8F0] rounded-xl px-6 py-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
         <div>
-          <h1 className="text-xl font-bold text-[#1a1a1a]">Salary Advances</h1>
-          <p className="text-sm text-[#555555]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Salary Advances</h1>
+          <p className="text-sm sm:text-[15px] text-[#64748B] mt-1">
             Track worker advances and automatic one-time deduction in payroll
           </p>
         </div>
-        <Button onClick={() => setModalOpen(true)} disabled={!workers.length}>
+        <Button size="lg" onClick={() => setModalOpen(true)} disabled={!workers.length}>
           <Plus className="w-4 h-4" />
           <span>Record Advance</span>
         </Button>
       </div>
 
       {data?.summary && (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="bg-white border border-[#d4d4d0] rounded-sm p-3">
-            <p className="text-xs text-[#555555]">Total Given</p>
-            <p className="text-lg font-bold tabular-nums">{formatINR(data.summary.totalGivenPaise)}</p>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+            <p className="text-xs font-medium uppercase tracking-wider text-[#64748B]">Total Given</p>
+            <p className="text-2xl font-bold text-[#0F172A] tabular-nums mt-1">
+              {formatINR(data.summary.totalGivenPaise)}
+            </p>
           </div>
-          <div className="bg-white border border-[#d4d4d0] rounded-sm p-3">
-            <p className="text-xs text-[#555555]">Total Deducted</p>
-            <p className="text-lg font-bold tabular-nums">{formatINR(data.summary.totalDeductedPaise)}</p>
+          <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+            <p className="text-xs font-medium uppercase tracking-wider text-[#64748B]">Total Deducted</p>
+            <p className="text-2xl font-bold text-[#047857] tabular-nums mt-1">
+              {formatINR(data.summary.totalDeductedPaise)}
+            </p>
           </div>
-          <div className="bg-white border border-[#d4d4d0] rounded-sm p-3">
-            <p className="text-xs text-[#555555]">Outstanding Advances</p>
-            <p className="text-lg font-bold text-[#8b1e1e] tabular-nums">
+          <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+            <p className="text-xs font-medium uppercase tracking-wider text-[#64748B]">
+              Outstanding Advances
+            </p>
+            <p className="text-2xl font-bold text-[#B91C1C] tabular-nums mt-1">
               {formatINR(data.summary.totalRemainingPaise)}
             </p>
           </div>
         </div>
       )}
 
-      <div className="bg-white border border-[#d4d4d0] rounded-sm p-3 flex flex-wrap items-end gap-3">
+      <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 flex flex-wrap items-end gap-4">
         <div className="w-60">
           <Select
             label="Worker"

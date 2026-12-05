@@ -336,10 +336,10 @@ function DailyAttendanceTab() {
   };
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="bg-white border border-[#d4d4d0] rounded-sm p-3 flex flex-wrap items-end justify-between gap-3">
+    <div className="flex flex-col gap-5">
+      <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-wrap items-end gap-3">
-          <div className="w-44">
+          <div className="w-48">
             <Input
               label="Attendance Date"
               type="date"
@@ -349,7 +349,7 @@ function DailyAttendanceTab() {
           </div>
           <Button
             variant="secondary"
-            size="sm"
+            size="md"
             onClick={() => applyBulkStatus(data?.isMonday ? 'WEEKLY_OFF' : 'PRESENT_FULL')}
           >
             Mark All {data?.isMonday ? 'Weekly Off' : 'Present'}
@@ -381,25 +381,26 @@ function DailyAttendanceTab() {
       ) : isError ? (
         <ErrorState message={getErrorMessage(error)} onRetry={refetch} />
       ) : !data?.rows?.length ? (
-        <div className="bg-white border border-[#d4d4d0] rounded-sm p-6 text-center text-sm text-[#555555]">
+        <div className="bg-white border border-[#E2E8F0] rounded-lg p-8 text-center text-sm text-[#64748B]">
           No active workers found. Add workers first.
         </div>
       ) : (
-        <div className="bg-white border border-[#d4d4d0] rounded-sm overflow-x-auto">
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="bg-[#f2f2ef] border-b border-[#d4d4d0]">
-                <th className="px-3 py-2 text-left font-semibold">Worker</th>
-                <th className="px-3 py-2 text-left font-semibold">Status</th>
-                <th className="px-3 py-2 text-left font-semibold">Check-In</th>
-                <th className="px-3 py-2 text-left font-semibold">Check-Out</th>
-                <th className="px-3 py-2 text-right font-semibold">Hours</th>
-                <th className="px-3 py-2 text-right font-semibold">OT / Extra Pay</th>
-                <th className="px-3 py-2 text-left font-semibold">Saved</th>
-                <th className="px-3 py-2 text-left font-semibold">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
+        <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0]">
+                  <th className="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Worker</th>
+                  <th className="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Status</th>
+                  <th className="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Check-In</th>
+                  <th className="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Check-Out</th>
+                  <th className="px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Hours</th>
+                  <th className="px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">OT / Extra Pay</th>
+                  <th className="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Saved</th>
+                  <th className="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#F1F5F9]">
               {data.rows.map((row) => {
                 const w = row.worker;
                 const att = row.attendance;
@@ -556,6 +557,7 @@ function DailyAttendanceTab() {
               })}
             </tbody>
           </table>
+          </div>
         </div>
       )}
 
@@ -667,7 +669,7 @@ function MonthlyCalendarTab() {
                     <td className="px-3 py-2 text-right tabular-nums">
                       {r ? formatINR(extraPay) : '-'}
                     </td>
-                    <td className="px-3 py-2 text-xs text-[#555555]">{r?.notes || '-'}</td>
+                    <td className="px-3 py-2 text-xs text-[#64748B]">{r?.notes || '-'}</td>
                   </tr>
                 );
               })}
@@ -683,20 +685,24 @@ export default function AttendancePage() {
   const [tab, setTab] = useState('daily');
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-[#E2E8F0] rounded-xl px-6 py-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
         <div>
-          <h1 className="text-xl font-bold text-[#1a1a1a]">Attendance & Overtime</h1>
-          <p className="text-sm text-[#555555]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+            Attendance &amp; Overtime
+          </h1>
+          <p className="text-sm sm:text-[15px] text-[#64748B] mt-1">
             Mark daily attendance, bulk save, override overtime, and view monthly calendars
           </p>
         </div>
-        <div className="flex border border-[#c8c8c2] rounded-sm bg-white overflow-hidden">
+        <div className="inline-flex p-1 border border-[#E2E8F0] rounded-lg bg-[#F1F5F9]">
           <button
             type="button"
             onClick={() => setTab('daily')}
-            className={`px-3 py-1.5 text-sm cursor-pointer ${
-              tab === 'daily' ? 'bg-[#1f3a5f] text-white font-medium' : 'text-[#1a1a1a]'
+            className={`px-3.5 py-1.5 text-sm rounded-md transition-all cursor-pointer ${
+              tab === 'daily'
+                ? 'bg-white text-[#0F172A] font-semibold shadow-xs'
+                : 'text-[#64748B] font-medium hover:text-[#0F172A]'
             }`}
           >
             Daily Attendance
@@ -704,8 +710,10 @@ export default function AttendancePage() {
           <button
             type="button"
             onClick={() => setTab('monthly')}
-            className={`px-3 py-1.5 text-sm cursor-pointer ${
-              tab === 'monthly' ? 'bg-[#1f3a5f] text-white font-medium' : 'text-[#1a1a1a]'
+            className={`px-3.5 py-1.5 text-sm rounded-md transition-all cursor-pointer ${
+              tab === 'monthly'
+                ? 'bg-white text-[#0F172A] font-semibold shadow-xs'
+                : 'text-[#64748B] font-medium hover:text-[#0F172A]'
             }`}
           >
             Monthly Calendar

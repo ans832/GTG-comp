@@ -10,6 +10,7 @@ import Input from '../../components/ui/Input';
 import Select from '../../components/ui/Select';
 import Button from '../../components/ui/Button';
 import Alert from '../../components/ui/Alert';
+import BrandLogo from '../../components/ui/BrandLogo';
 
 const loginSchema = z.object({
   username: z.string().trim().min(1, 'Username is required'),
@@ -60,11 +61,13 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8f8f6] flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-white border border-[#c8c8c2] rounded-sm">
-        <div className="px-6 py-4 border-b border-[#d4d4d0] bg-[#fafaf8]">
-          <h1 className="text-xl font-bold text-[#1f3a5f]">Business Management System</h1>
-          <p className="text-sm text-[#555555] mt-0.5">Sign in to your account</p>
+    <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-4">
+      <div className="w-full max-w-md bg-white border border-[#E2E8F0] rounded-xl shadow-[0_4px_20px_rgba(15,23,42,0.06)] overflow-hidden">
+        <div className="px-6 py-5 border-b border-[#F1F5F9] bg-[#F8FAFC]/60 flex flex-col gap-1.5">
+          <BrandLogo size="lg" />
+          <p className="text-xs text-[#64748B] mt-1">
+            Sign in to Business Management System
+          </p>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="p-6 flex flex-col gap-4" noValidate>
@@ -103,7 +106,7 @@ export default function LoginPage() {
             {...register('role')}
           />
 
-          <Button type="submit" size="lg" disabled={isLoggingIn} className="w-full mt-1">
+          <Button type="submit" size="lg" disabled={isLoggingIn} className="w-full mt-2">
             {isLoggingIn ? 'Signing in...' : 'Sign In'}
           </Button>
         </form>

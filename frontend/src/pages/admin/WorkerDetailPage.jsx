@@ -26,7 +26,7 @@ export default function WorkerDetailPage() {
         <div className="flex items-center gap-3">
           <Link
             to="/admin/workers"
-            className="inline-flex items-center gap-1 text-sm text-[#1f3a5f] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1E3A8A] hover:underline"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Workers</span>

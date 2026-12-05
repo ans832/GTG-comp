@@ -176,22 +176,24 @@ export default function ReportsPage() {
       : null;
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-[#E2E8F0] rounded-xl px-6 py-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
         <div>
-          <h1 className="text-xl font-bold text-[#1a1a1a]">Reports & CSV Export</h1>
-          <p className="text-sm text-[#555555]">Generate operational and financial reports</p>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Reports &amp; CSV Export</h1>
+          <p className="text-sm sm:text-[15px] text-[#64748B] mt-1">
+            Generate operational and financial reports
+          </p>
         </div>
         <a
           href={reportApi.getCsvDownloadUrl(reportKey, params)}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-medium bg-[#1f3a5f] text-white rounded-sm hover:bg-[#162b47]"
+          className="inline-flex items-center gap-2 px-5 py-3 text-[15px] font-semibold bg-[#0F172A] text-white rounded-md hover:bg-[#1E293B] shadow-[0_1px_2px_rgba(15,23,42,0.08)] transition-all"
         >
           <Download className="w-4 h-4" />
           <span>Export CSV</span>
         </a>
       </div>
 
-      <div className="bg-white border border-[#d4d4d0] rounded-sm p-3 flex flex-wrap items-end gap-3">
+      <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 flex flex-wrap items-end gap-4">
         <div className="w-72">
           <Select
             label="Report Type"
@@ -201,7 +203,7 @@ export default function ReportsPage() {
           />
         </div>
         {activeConfig.needsMonth && (
-          <div className="w-44">
+          <div className="w-48">
             <Input
               label="Month"
               type="month"

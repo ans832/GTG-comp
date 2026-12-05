@@ -8,19 +8,22 @@ export default function Button({
   ...props
 }) {
   const base =
-    'inline-flex items-center justify-center gap-1.5 font-medium border transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed rounded-sm';
+    'inline-flex items-center justify-center gap-1.5 font-medium border transition-all duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed rounded-md whitespace-nowrap';
 
   const variants = {
-    primary: 'bg-[#1f3a5f] text-white border-[#1f3a5f] hover:bg-[#162b47]',
-    secondary: 'bg-white text-[#1a1a1a] border-[#c8c8c2] hover:bg-[#f2f2ef]',
-    danger: 'bg-[#8b1e1e] text-white border-[#8b1e1e] hover:bg-[#6f1616]',
-    ghost: 'bg-transparent text-[#1a1a1a] border-transparent hover:bg-[#eeeeea]',
+    primary:
+      'bg-[#0F172A] text-white border-[#0F172A] hover:bg-[#1E293B] shadow-[0_1px_2px_rgba(15,23,42,0.08)]',
+    secondary:
+      'bg-white text-[#334155] border-[#CBD5E1] hover:bg-[#F8FAFC] hover:border-[#94A3B8] shadow-[0_1px_2px_rgba(15,23,42,0.03)]',
+    danger:
+      'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA] hover:bg-[#FEE2E2] hover:border-[#FCA5A5]',
+    ghost: 'bg-transparent text-[#475569] border-transparent hover:bg-[#F1F5F9] hover:text-[#0F172A]',
   };
 
   const sizes = {
-    sm: 'px-2.5 py-1 text-xs',
-    md: 'px-3.5 py-1.5 text-sm',
-    lg: 'px-4 py-2 text-base',
+    sm: 'px-3 py-1.5 text-xs font-medium',
+    md: 'px-4 py-2.5 text-sm font-semibold',
+    lg: 'px-5 py-3 text-[15px] font-semibold',
   };
 
   return (

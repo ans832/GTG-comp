@@ -1,13 +1,15 @@
 export default function Alert({ type = 'info', children, className = '' }) {
   const styles = {
-    info: 'bg-[#eaf0f6] text-[#1f3a5f] border-[#b8cbe0]',
-    success: 'bg-[#eaf4ec] text-[#1b5e20] border-[#b7d9bd]',
-    warning: 'bg-[#fdf6e7] text-[#7a4f01] border-[#e6cf9b]',
-    error: 'bg-[#fbeaea] text-[#8b1e1e] border-[#e4b4b4]',
+    info: 'bg-[#EFF6FF] text-[#1E3A8A] border-[#BFDBFE]',
+    success: 'bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]',
+    warning: 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]',
+    error: 'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]',
   };
 
   return (
-    <div className={`border rounded-sm px-3 py-2 text-sm ${styles[type] || styles.info} ${className}`}>
+    <div
+      className={`border rounded-md px-3.5 py-2.5 text-sm ${styles[type] || styles.info} ${className}`}
+    >
       {children}
     </div>
   );
